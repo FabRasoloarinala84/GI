@@ -33,30 +33,6 @@ http-server -p 8000
 2. Faire clic droit sur `index.html`
 3. Choisir "Open with Live Server"
 
-## 🌐 Hébergement en ligne
-
-### Option 1: GitHub Pages (Gratuit)
-1. Créer un repository sur GitHub
-2. Uploader tous les fichiers
-3. Activer GitHub Pages dans les settings
-4. Votre site sera disponible à: `https://votrenom.github.io/nom-du-repo`
-
-### Option 2: Netlify (Gratuit)
-1. Aller sur [netlify.com](https://netlify.com)
-2. Créer un compte gratuit
-3. Glisser-déposer le dossier du projet
-4. Votre site sera instantanément en ligne
-
-### Option 3: Vercel (Gratuit)
-1. Aller sur [vercel.com](https://vercel.com)
-2. Importer votre projet depuis GitHub
-3. Déploiement automatique
-
-### Option 4: Firebase Hosting (Gratuit)
-1. Installer Firebase CLI: `npm install -g firebase-tools`
-2. Initialiser: `firebase init hosting`
-3. Déployer: `firebase deploy`
-
 ## 📁 Structure du projet
 ```
 GI/
@@ -88,3 +64,4 @@ GI/
 - Pas besoin de base de données
 - Compatible avec tous les navigateurs modernes
 - Hébergement statique recommandé
+
