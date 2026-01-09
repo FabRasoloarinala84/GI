@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genshin Impact Team Builder & Damage Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-dark text-white">
+    <header class="bg-gradient py-4 mb-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-4">
+                    <h1 class="h3 mb-0">
+                        <i class="fas fa-star text-warning"></i>
+                        Genshin Impact Team Builder
+                    </h1>
+                </div>
+                <div class="col-md-8">
+                    <nav class="nav nav-pills justify-content-end">
+                        <a class="nav-link active" href="#random-team" data-bs-toggle="pill">
+                            <i class="fas fa-dice"></i> Team Aléatoire
+                        </a>
+                        <a class="nav-link" href="#custom-team" data-bs-toggle="pill">
+                            <i class="fas fa-users"></i> Team Personnalisé
+                        </a>
+                        <a class="nav-link" href="#damage-calc" data-bs-toggle="pill">
+                            <i class="fas fa-calculator"></i> Calculateur Dégâts
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="tab-content">
+            <!-- Team Aléatoire -->
+            <div class="tab-pane fade show active" id="random-team">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="card bg-secondary">
+                            <div class="card-header bg-primary">
+                                <h3 class="card-title mb-0">
+                                    <i class="fas fa-dice"></i> Générateur de Team Aléatoire
+                                </h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="text-center mb-4">
+                                    <div id="roulette-container" class="roulette-container mb-4">
+                                        <div class="row g-3" id="random-characters">
+                                            <!-- Les personnages apparaîtront ici -->
+                                        </div>
+                                    </div>
+                                    <button id="spin-btn" class="btn btn-success btn-lg">
+                                        <i class="fas fa-sync-alt"></i> Lancer le Tourniquet
+                                    </button>
+                                </div>
+                                <div id="random-result" class="mt-4" style="display: none;">
+                                    <h4>Team générée:</h4>
+                                    <div class="row g-3" id="final-team">
+                                        <!-- Team finale apparaîtra ici -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Personnalisé -->
+            <div class="tab-pane fade" id="custom-team">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="card bg-secondary">
+                            <div class="card-header bg-primary">
+                                <h3 class="card-title mb-0">
+                                    <i class="fas fa-users"></i> Création de Team Personnalisé
+                                </h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-4">
+                                    <label class="form-label">Filtrer par élément:</label>
+                                    <div class="btn-group w-100" role="group">
+                                        <button class="btn btn-outline-light active" data-element="all">Tous</button>
+                                        <button class="btn btn-outline-danger" data-element="pyro">Pyro</button>
+                                        <button class="btn btn-outline-info" data-element="hydro">Hydro</button>
+                                        <button class="btn btn-outline-warning" data-element="electro">Electro</button>
+                                        <button class="btn btn-outline-success" data-element="dendro">Dendro</button>
+                                        <button class="btn btn-primary" data-element="anemo">Anemo</button>
+                                        <button class="btn btn-light" data-element="geo">Geo</button>
+                                        <button class="btn btn-secondary" data-element="cryo">Cryo</button>
+                                    </div>
+                                </div>
+                                <div class="character-selection mb-4">
+                                    <h5>Sélectionnez vos personnages:</h5>
+                                    <div class="row g-3" id="character-grid">
+                                        <!-- Grille de personnages apparaîtra ici -->
+                                    </div>
+                                </div>
+                                <div class="selected-team">
+                                    <h5>Votre Team (4 personnages max):</h5>
+                                    <div class="row g-3" id="custom-team-display">
+                                        <!-- Team personnalisé apparaîtra ici -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calculateur de Dégâts -->
+            <div class="tab-pane fade" id="damage-calc">
+                <div class="row">
+                    <div class="col-lg-10 mx-auto">
+                        <div class="card bg-secondary">
+                            <div class="card-header bg-primary">
+                                <h3 class="card-title mb-0">
+                                    <i class="fas fa-calculator"></i> Calculateur de Dégâts
+                                </h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Personnage:</label>
+                                            <select id="damage-character" class="form-select">
+                                                <option value="">Choisir un personnage</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Niveau:</label>
+                                            <input type="number" id="character-level" class="form-control" min="1" max="90" value="80">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">ATK:</label>
+                                            <input type="number" id="character-atk" class="form-control" min="0" value="1000">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Crit Rate %:</label>
+                                            <input type="number" id="crit-rate" class="form-control" min="0" max="100" value="50" step="0.1">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Crit DMG %:</label>
+                                            <input type="number" id="crit-dmg" class="form-control" min="0" max="400" value="100" step="0.1">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Type de compétence:</label>
+                                            <select id="skill-type" class="form-select">
+                                                <option value="normal">Attaque normale</option>
+                                                <option value="charged">Attaque chargée</option>
+                                                <option value="skill">Compétence élémentaire</option>
+                                                <option value="burst">Déchaînement élémentaire</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Multiplicateur de dégâts %:</label>
+                                            <input type="number" id="damage-multiplier" class="form-control" min="0" value="100" step="0.1">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Bonus de dégâts élémentaires %:</label>
+                                            <input type="number" id="elemental-bonus" class="form-control" min="0" value="0" step="0.1">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Résistance de l'ennemi %:</label>
+                                            <input type="number" id="enemy-resistance" class="form-control" min="-100" max="100" value="10" step="0.1">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Défense de l'ennemi %:</label>
+                                            <input type="number" id="enemy-defense" class="form-control" min="0" max="200" value="100" step="0.1">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-center mt-4">
+                                    <button id="calculate-damage" class="btn btn-warning btn-lg">
+                                        <i class="fas fa-calculator"></i> Calculer les Dégâts
+                                    </button>
+                                </div>
+                                <div id="damage-result" class="mt-4" style="display: none;">
+                                    <div class="card bg-dark">
+                                        <div class="card-header">
+                                            <h5 class="mb-0">Résultats du calcul</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row text-center">
+                                                <div class="col-md-4">
+                                                    <h6>Dégâts non-critiques</h6>
+                                                    <h4 class="text-info" id="normal-damage">0</h4>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <h6>Dégâts critiques</h6>
+                                                    <h4 class="text-warning" id="crit-damage">0</h4>
+                                                </div>
+                                                <div class="col-md-4">
+                                                    <h6>Dégâts moyens</h6>
+                                                    <h4 class="text-success" id="avg-damage">0</h4>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gradient py-3 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">© 2026 Genshin Impact Team Builder - By Fab86 <i class="fas fa-heart text-danger"></i></p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="characters.js"></script>
+    <script src="avatars.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
