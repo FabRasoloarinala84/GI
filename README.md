@@ -1,4 +1,4 @@
-# Genshin Impact Team Builder & Damage Calculator
+# Genshin Impact Team HQ
 
 Une plateforme web pour créer des équipes et calculer les dégâts dans Genshin Impact.
 
