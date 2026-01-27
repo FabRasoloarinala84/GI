@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Images</title>
+</head>
+<body>
+    <h1>Test d'accès aux images</h1>
+    
+    <h2>Test avec chemin relatif ./assets/img/</h2>
+    <img src="./assets/img/Diluc_Icon.png" alt="Diluc" style="width: 100px; height: 100px; border: 2px solid red;">
+    <img src="./assets/img/Jean_Icon.png" alt="Jean" style="width: 100px; height: 100px; border: 2px solid red;">
+    <img src="./assets/img/Venti_Icon.png" alt="Venti" style="width: 100px; height: 100px; border: 2px solid red;">
+    
+    <h2>Test avec chemin absolu /GI/assets/img/</h2>
+    <img src="/GI/assets/img/Diluc_Icon.png" alt="Diluc" style="width: 100px; height: 100px; border: 2px solid blue;">
+    <img src="/GI/assets/img/Jean_Icon.png" alt="Jean" style="width: 100px; height: 100px; border: 2px solid blue;">
+    <img src="/GI/assets/img/Venti_Icon.png" alt="Venti" style="width: 100px; height: 100px; border: 2px solid blue;">
+    
+    <h2>Test avec chemin assets/img/ (sans ./)</h2>
+    <img src="assets/img/Diluc_Icon.png" alt="Diluc" style="width: 100px; height: 100px; border: 2px solid green;">
+    <img src="assets/img/Jean_Icon.png" alt="Jean" style="width: 100px; height: 100px; border: 2px solid green;">
+    <img src="assets/img/Venti_Icon.png" alt="Venti" style="width: 100px; height: 100px; border: 2px solid green;">
+    
+    <h2>Liste des fichiers dans assets/img:</h2>
+    <script>
+        // Tenter de lister les fichiers
+        fetch('./assets/img/')
+            .then(response => response.text())
+            .then(data => {
+                document.write('<pre>' + data + '</pre>');
+            })
+            .catch(error => {
+                document.write('<p>Erreur: ' + error + '</p>');
+            });
+    </script>
+</body>
+</html>
