@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <!-- Dégradé principal -->
+        <linearGradient id="bg-2019" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#dc3545;stop-opacity:1" />
+            <stop offset="50%" style="stop-color:#ff6b6b;stop-opacity:0.9" />
+            <stop offset="100%" style="stop-color:#ff8787;stop-opacity:0.8" />
+        </linearGradient>
+        
+        <!-- Effet de brillance -->
+        <radialGradient id="glow-2019">
+            <stop offset="0%" style="stop-color:#dc3545;stop-opacity:0.6" />
+            <stop offset="70%" style="stop-color:#dc3545;stop-opacity:0.2" />
+            <stop offset="100%" style="stop-color:#dc3545;stop-opacity:0" />
+        </radialGradient>
+        
+        <!-- Ombre portée -->
+        <filter id="shadow-2019">
+            <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.3"/>
+        </filter>
+        
+        <!-- Masque pour l'effet de brillance -->
+        <mask id="shine-2019">
+            <rect width="80" height="80" fill="white"/>
+            <ellipse cx="25" cy="20" rx="15" ry="10" fill="black" opacity="0.3"/>
+        </mask>
+    </defs>
+    
+    <!-- Cercle principal avec bordure -->
+    <circle cx="40" cy="40" r="38" fill="url(#bg-2019)" stroke="#ffd700" stroke-width="3" filter="url(#shadow-2019)"/>
+    
+    <!-- Effet de brillance -->
+    <circle cx="40" cy="40" r="36" fill="url(#glow-2019)" mask="url(#shine-2019)"/>
+    
+    <!-- Cercle intérieur pour profondeur -->
+    <circle cx="40" cy="40" r="34" fill="none" stroke="#dc3545" stroke-width="1" opacity="0.5"/>
+    
+    <!-- Icône de l'élément avec effet -->
+    <text x="40" y="28" font-family="Arial, sans-serif" font-size="22" font-weight="bold" text-anchor="middle" fill="white" opacity="0.95" filter="url(#shadow-2019)">🔥</text>
+    
+    <!-- Initiale du personnage avec contour -->
+    <text x="40" y="48" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="white" stroke="#dc3545" stroke-width="0.5">M</text>
+    
+    <!-- Étoiles de rareté avec effet -->
+    <text x="22" y="66" font-family="Arial" font-size="11" font-weight="bold" text-anchor="middle" fill="#ffd700" filter="url(#shadow-2019)">★</text><text x="40" y="66" font-family="Arial" font-size="11" font-weight="bold" text-anchor="middle" fill="#ffd700" filter="url(#shadow-2019)">★</text><text x="58" y="66" font-family="Arial" font-size="11" font-weight="bold" text-anchor="middle" fill="#ffd700" filter="url(#shadow-2019)">★</text>
+    
+    <!-- Symbole d'arme stylisé -->
+    <text x="40" y="76" font-family="Arial" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffd700" opacity="0.9">
+        🗡️
+    </text>
+</svg>
