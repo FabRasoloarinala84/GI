@@ -64,5 +64,7 @@ GI/
 - Pas besoin de base de données
 - Compatible avec tous les navigateurs modernes
 - Hébergement statique recommandé
+- **Remarque** : Cette application est un projet indépendant. Elle n'est pas affiliée à Hoyoverse ni à Genshin Impact.
+
 
 
